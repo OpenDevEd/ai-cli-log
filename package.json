@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "prepare": "npm run build",
+    "prepare": "tsc || echo 'tsc unavailable (e.g. global git install omits devDeps); using committed dist/'",
     "start": "node dist/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

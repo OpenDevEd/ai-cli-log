@@ -1,3 +1,5 @@
-dist/
+# dist/ is committed so `npm i -g github:opendeved/ai-cli-log` works without a
+# build step (global git installs omit devDependencies, so `tsc` is unavailable
+# during `prepare`). Rebuild with `npm run build` and commit the result.
 node_modules/
 *.tgz

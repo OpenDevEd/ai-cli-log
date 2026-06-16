@@ -25,7 +25,12 @@ and never becomes `SIGTSTP`; there is also no `SIGCONT` handler, so resuming wit
 
 ### Packaging
 
-- Added a `prepare` script (`npm run build`) so `npm i -g github:opendeved/ai-cli-log`
-  builds `dist/` on install.
+- **Commit the built `dist/`** so `npm i -g github:opendeved/ai-cli-log` works
+  without a build step. Global git installs run with `--omit=dev`, so `tsc` is
+  not available during `prepare`; relying on a build-on-install step fails with
+  `tsc: not found`. Shipping `dist/` avoids that.
+- `prepare` runs `tsc` when it is available (local clones, CI, `npm publish`)
+  and otherwise falls back to the committed `dist/`. Rebuild with
+  `npm run build` and commit the result when `src/` changes.
 
 No other behaviour changes from upstream 1.0.10.
